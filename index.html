@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Payroll Calculator - Federal + MN + NYC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>2026 Payroll Calculator: Federal + Minnesota + New York City</h1>
+  </header>
+
+  <main class="app">
+    <aside class="card input-card">
+      <form id="payrollForm">
+        <div class="section">
+          <h2>Employee</h2>
+          <div class="field"><label>Employee name</label><input id="employeeName" value="Ab. Rahim Babu" /></div>
+          <div class="field"><label>Employee address</label><textarea id="employeeAddress" rows="2">3106 65th Ave N, Minneapolis, MN 55429-4217</textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Pay date</label><input id="payDate" type="date" value="2026-04-30" /></div>
+            <div class="field"><label>Pay schedule</label><select id="paySchedule"><option value="weekly">Weekly</option><option value="biweekly">Biweekly</option><option value="semimonthly">Semi-monthly</option><option value="monthly" selected>Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Pay period start</label><input id="periodStart" type="date" value="2026-04-01" /></div>
+            <div class="field"><label>Pay period end</label><input id="periodEnd" type="date" value="2026-04-30" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Paid from</label><input id="paidFrom" value="City Bank PLC" /></div>
+            <div class="field"><label>Payment method</label><input id="paidBy" value="Check" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Payroll setup</h2>
+          <div class="grid-2">
+            <div class="field"><label>Payroll state package</label><select id="statePackage"><option value="MN" selected>Minnesota</option><option value="NYC">New York City</option></select></div>
+            <div class="field"><label>Pay type</label><select id="payType"><option value="salary" selected>Salary</option><option value="hourly">Hourly</option></select></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Salary amount</label><input id="salaryAmount" type="number" step="0.01" value="40000" /></div>
+            <div class="field"><label>Salary amount is</label><select id="salaryBasis"><option value="perPay" selected>Per paycheck</option><option value="annual">Annual salary</option></select></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Regular hours</label><input id="regularHours" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Hourly rate</label><input id="hourlyRate" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>OT rate multiplier</label><input id="otMultiplier" type="number" step="0.01" value="1.5" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Overtime hours</label><input id="overtimeHours" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Double OT hours</label><input id="doubleOvertimeHours" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Double OT multiplier</label><input id="doubleOtMultiplier" type="number" step="0.01" value="2" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Bonus</label><input id="bonus" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Commission</label><input id="commission" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Other taxable pay</label><input id="otherPay" type="number" step="0.01" value="0" /></div>
+          </div>
+          <div class="check-row"><input id="separateSupplemental" type="checkbox" /><label for="separateSupplemental">Treat bonus/commission/other pay as separately paid supplemental wages</label></div>
+        </div>
+
+        <div class="section">
+          <h2>Federal W-4</h2>
+          <div class="grid-2">
+            <div class="field"><label>Filing status</label><select id="fedStatus"><option value="single" selected>Single / MFS</option><option value="married">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+            <div class="field"><label>W-4 version</label><select id="w4Version"><option value="2020" selected>2020 or later</option><option value="legacy">2019 or earlier</option></select></div>
+          </div>
+          <div class="check-row"><input id="fedStep2" type="checkbox" /><label for="fedStep2">Step 2(c): multiple jobs or spouse works</label></div>
+          <div class="check-row"><input id="fedExempt" type="checkbox" /><label for="fedExempt">Exempt from federal income tax withholding</label></div>
+          <div class="grid-2">
+            <div class="field"><label>Step 3 credits / dependents</label><input id="fedDependents" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Step 4(a) other income, annual</label><input id="fedOtherIncome" type="number" step="0.01" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Step 4(b) deductions, annual</label><input id="fedDeductions" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Step 4(c) extra withholding per pay</label><input id="fedExtra" type="number" step="0.01" value="0" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>State / local withholding</h2>
+          <div class="grid-2">
+            <div class="field"><label>State filing / marital status</label><select id="stateStatus"><option value="single" selected>Single</option><option value="married">Married</option><option value="hoh">Head of household</option></select></div>
+            <div class="field"><label>State allowances / exemptions</label><input id="stateAllowances" type="number" step="1" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>State extra withholding per pay</label><input id="stateExtra" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Resident city</label><select id="residentCity"><option value="none">Not NYC resident</option><option value="nyc">NYC resident</option></select></div>
+          </div>
+          <div class="check-row"><input id="stateExempt" type="checkbox" /><label for="stateExempt">Exempt from state income tax withholding</label></div>
+          <div class="check-row"><input id="nyCollectDBL" type="checkbox" checked /><label for="nyCollectDBL">NY: deduct Disability Benefits contribution when NYC package is selected</label></div>
+          <div class="check-row"><input id="nyCollectPFL" type="checkbox" checked /><label for="nyCollectPFL">NY: deduct Paid Family Leave contribution when NYC package is selected</label></div>
+          <div class="check-row"><input id="mnPaidLeave" type="checkbox" checked /><label for="mnPaidLeave">MN: apply Paid Leave premium when Minnesota package is selected</label></div>
+          <div class="check-row"><input id="mnSmallEmployer" type="checkbox" /><label for="mnSmallEmployer">MN Paid Leave small employer reduced premium</label></div>
+        </div>
+
+        <div class="section">
+          <h2>Deductions and garnishment</h2>
+          <div class="grid-2">
+            <div class="field"><label>Pre-tax income-tax deduction</label><input id="preTaxIncome" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Pre-tax FICA deduction</label><input id="preTaxFica" type="number" step="0.01" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Post-tax deduction</label><input id="postTaxDeduction" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Garnishment requested</label><input id="garnishment" type="number" step="0.01" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Garnishment type</label><select id="garnishmentType"><option value="consumer" selected>Consumer debt CCPA limit</option><option value="custom">Custom max percentage</option></select></div>
+            <div class="field"><label>Custom max % of disposable income</label><input id="garnishmentPct" type="number" step="0.01" value="25" /></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>YTD balances and employer rates</h2>
+          <div class="grid-2">
+            <div class="field"><label>SS taxable wages YTD before this pay</label><input id="ssYtd" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>Medicare wages YTD before this pay</label><input id="medicareYtd" type="number" step="0.01" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>FUTA wages YTD before this pay</label><input id="futaYtd" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>FUTA effective rate %</label><input id="futaRate" type="number" step="0.001" value="0.6" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>MN UI wages YTD before this pay</label><input id="mnUiYtd" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>MN UI tax rate % from Tax Rate Determination</label><input id="mnUiRate" type="number" step="0.001" value="0.44" /></div>
+          </div>
+          <p class="note">For Minnesota, do not enter 14% as the MN UI tax rate. The 14% value is the Additional Assessment. Use the employer-specific UI Tax Rate from the annual MN Tax Rate Determination.</p>
+          <div class="grid-3">
+            <div class="field"><label>MN Additional Assessment %</label><input id="mnUiAdditionalAssessmentRate" type="number" step="0.001" value="14" /></div>
+            <div class="field"><label>MN Federal Loan Interest Assessment %</label><input id="mnUiFederalLoanInterestRate" type="number" step="0.001" value="0" /></div>
+            <div class="field"><label>MN Workforce Development Fee %</label><input id="mnUiWorkforceDevelopmentRate" type="number" step="0.001" value="0.10" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>NY UI wages YTD</label><input id="nyUiYtd" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>NY employer UI rate %</label><input id="nyUiRate" type="number" step="0.001" value="4.1" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>NY PFL contribution YTD</label><input id="nyPflYtd" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>MN Paid Leave wages YTD</label><input id="mnPlYtd" type="number" step="0.01" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>MCTD quarter payroll before this pay</label><input id="mctdQuarterPayroll" type="number" step="0.01" value="0" /></div>
+            <div class="field"><label>MCTMT zone</label><select id="mctmtZone"><option value="zone1" selected>Zone 1 / NYC counties</option><option value="zone2">Zone 2</option></select></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="button-row">
+            <button type="button" class="green" id="calculateBtn">Calculate payroll</button>
+            <button type="button" class="secondary" id="sampleMnBtn">Load MN sample</button>
+            <button type="button" class="secondary" id="sampleNycBtn">Load NYC sample</button>
+            <button type="reset" class="secondary">Reset</button>
+          </div>
+        </div>
+      </form>
+    </aside>
+
+    <section class="card output-card">
+      <div id="errors" class="error-box hidden"></div>
+      <div id="warnings" class="warning-box hidden"></div>
+      <div class="paycheck-head">
+        <div>
+          <div class="pay-to">Pay to</div>
+          <div class="employee-name" id="outName">—</div>
+          <p class="note" id="outAddress">—</p>
+        </div>
+        <div class="meta-grid">
+          <div><div class="meta-title">Pay date</div><div id="outPayDate">—</div></div>
+          <div><div class="meta-title">Pay period</div><div id="outPeriod">—</div></div>
+          <div><div class="meta-title">Paid from</div><div id="outPaidFrom">—</div></div>
+          <div><div class="meta-title">Paid by</div><div id="outPaidBy">—</div></div>
+          <div><div class="meta-title">State package</div><div id="outState">—</div></div>
+          <div><div class="meta-title">Tax method</div><div id="outMethod"><span class="pill">2026 config</span></div></div>
+        </div>
+        <div class="net-pay">
+          <div class="net-label">Net pay</div>
+          <div class="net-amount" id="outNetPay">$0.00</div>
+        </div>
+      </div>
+      <div class="output-body">
+        <div class="qbo-section">
+          <div class="qbo-title">Pay</div>
+          <table id="payTable"></table>
+        </div>
+        <div class="qbo-section">
+          <div class="qbo-title">Other Pay</div>
+          <table id="otherPayTable"></table>
+        </div>
+        <div class="qbo-section">
+          <div class="qbo-title">Employee taxes and deductions</div>
+          <table id="employeeTaxTable"></table>
+        </div>
+        <div class="qbo-section">
+          <div class="qbo-title">Employer taxes</div>
+          <table id="employerTaxTable"></table>
+        </div>
+        <div class="qbo-section">
+          <div class="qbo-title">Payroll journal entries</div>
+          <table id="journalTable"></table>
+        </div>
+        <div class="qbo-section">
+          <div class="qbo-title">Calculation audit trail</div>
+          <div class="copy-box" id="auditTrail"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script src="payroll-calculator.js"></script>
+</body>
+</html>
